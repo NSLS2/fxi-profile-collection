@@ -564,9 +564,11 @@ def tomo_grid_zfly(
     rot_back_velo=30,
     bin_fac=None,
     roi={"min_x": 176, "size_x": 2048, "min_y": 176, "size_y": 2048},
+    shutter_off=True,
     note="",
     md=None,
     sleep=0,
+    repeat=1,
     simu=False,
     cam=None,
     flyer=None,
@@ -649,30 +651,36 @@ def tomo_grid_zfly(
 
     grid_nodes = prep_grid_dic(pos_dict)
 
-    for jj in grid_nodes["pos"]:
-        for idx, kk in enumerate(grid_nodes["mots"]):
-            yield from mv(mots[kk], jj[idx])
-        yield from tomo_zfly(scn_mode=scn_mode,
-                            exp_t=exp_t,
-                            acq_p=acq_p,
-                            ang_s=ang_s,
-                            ang_e=ang_e,
-                            vel=vel,
-                            acc_t=acc_t,
-                            num_swing=1,
-                            out_pos=out_pos,
-                            rel_out_flag=rel_out_flag,
-                            flts=flts,
-                            rot_back_velo=rot_back_velo,
-                            bin_fac=bin_fac,
-                            roi=roi,
-                            note=note,
-                            md=md,
-                            sleep=sleep,
-                            simu=simu,
-                            cam=cam,
-                            flyer=flyer)
-        
+    for ii in range(repeat):
+        for jj in grid_nodes["pos"]:
+            for idx, kk in enumerate(grid_nodes["mots"]):
+                yield from mv(mots[kk], jj[idx])
+            yield from tomo_zfly(scn_mode=scn_mode,
+                                exp_t=exp_t,
+                                acq_p=acq_p,
+                                ang_s=ang_s,
+                                ang_e=ang_e,
+                                vel=vel,
+                                acc_t=acc_t,
+                                num_swing=1,
+                                out_pos=out_pos,
+                                rel_out_flag=rel_out_flag,
+                                flts=flts,
+                                rot_back_velo=rot_back_velo,
+                                bin_fac=bin_fac,
+                                shutter_off=shutter_off,
+                                roi=roi,
+                                note=note,
+                                md=md,
+                                sleep=0,
+                                simu=simu,
+                                cam=cam,
+                                flyer=flyer)
+        if ii != repeat - 1:
+            print(f" Sleeping {sleep} seconds before {ii+2}th scan ... ".center(100, "#"))
+            print("\n")
+            yield from bps.sleep(sleep)
+
 
 def _schedule_sleep(sleep, num_scan):
     sleep_plan = {}
