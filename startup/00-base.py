@@ -91,7 +91,7 @@ nslsii.configure_base(get_ipython().user_ns,
                       redis_port=6380,
                       redis_ssl=True
                       )
-
+nslsii.configure_bluesky_json_logging(ipython=get_ipython(), RE=RE)
 
 # The following plan stubs should not be imported directly in the global namespace.
 #   Otherwise Queue Server will not be able to load the startup files.

@@ -4,13 +4,13 @@ import asyncio
 
 from ophyd_async.core import AsyncStatus, init_devices
 from ophyd_async.epics.adkinetix import KinetixDetector
-from ophyd_async.epics.adcore import ADHDFWriter
+from ophyd_async.epics.adcore import ADHDFDataLogic
 from nslsii.ophyd_async.providers import NSLS2PathProvider
 
 
 RUNNING_IN_NSLS2_CI = False
 
-class FXIADHDFWriter(ADHDFWriter):
+class FXIADHDFWriter(ADHDFDataLogic):
 
     async def begin_capture(self):
         await super().begin_capture()
